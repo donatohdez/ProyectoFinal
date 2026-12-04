@@ -57,3 +57,15 @@ El [registro técnico del 02b](tdd-02b.md) reúne los resultados y los límites 
 Se adaptaron las pruebas por capas de VetSync a Node.js y Express. Se midió la cobertura inicial y se protegieron el rechazo de un espacio ocupado en el servicio y el fallo de lectura de una cita en HTTP. Los catálogos de pacientes y médicos se incorporaron a partir de cinco pruebas en rojo.
 
 El agente preparó OpenAPI y comentarios JSDoc. Se corrigió el reloj de los datos de prueba tras detectar que un ejemplo devolvía 409 por vencimiento y se precisó la documentación del retorno de la función de reserva. La [evidencia del video 03](pruebas-documentacion-03.md) registra los resultados.
+
+## Videos 04 y 05 · Agentes, trabajo en ramas y recepción funcional
+
+| Actividad | Aplicación en Registro de Citas Médicas |
+|---|---|
+| Reglas compartidas | AGENTS.md incorpora el flujo de ramas y la verificación de cambios de comportamiento. CLAUDE.md sigue apuntando al mismo contexto. |
+| Planificación e implementación | Se definieron dos perfiles con herramientas distintas. Se redactó primero el [plan del cambio](evidencias/04-01-plan-recepcion.md) y después se implementó en la misma sesión de Codex. Los perfiles de Copilot quedan disponibles como configuración del repositorio. |
+| Procedimiento reutilizable | [Verificar recepción](../.github/skills/verificar-recepcion/SKILL.md) registra el recorrido de comprobación. Se siguió con Chrome y una base aislada. Para la interfaz se aplicó validación de formularios después de intentar la búsqueda y se vinculó el mensaje al NSS durante el error. |
+| Trabajo con Git | El historial de los avances anteriores se registró en develop. El cambio de recepción se trabajó en feature/recepcion-citas con develop como destino de revisión. |
+| Pruebas y prototipo | [Dos pruebas en rojo](evidencias/05-01-pruebas-rojo.txt) mostraron que las nuevas rutas devolvían 404. [La regresión posterior](evidencias/05-02-pruebas-verde.txt) pasó 27 pruebas. [Chrome](evidencias/05-08-navegador.txt) comprobó reserva, conflicto, recuperación tras perder la respuesta, consultas tardías y diseño a 390 px. |
+
+La prueba del conflicto en dos pestañas aporta evidencia de integración que una revisión de código por sí sola no da. La documentación de roles ayuda a reproducir el flujo, pero en esta sesión no se midió el costo de dos modelos ni se inició Copilot. El recorrido emplea catálogos ficticios y un reloj controlado para reproducir los mismos resultados.

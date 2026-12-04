@@ -8,6 +8,11 @@ Estas instrucciones se comparten entre Codex y Claude Code.
 2. Consulta las secciones de [PLAN.md](PLAN.md) que correspondan a la tarea. Si existe un repositorio Git, revisa la rama y los cambios locales. Comprueba el código y los resultados antes de dar por válido un estado anterior.
 3. Atiende la tarea que indicó el usuario. Si te pide retomar, usa el siguiente paso de `ESTADO.md` y verifica que siga pendiente. Conserva los cambios locales de otras sesiones.
 
+## Ramas y revisión
+
+- Integra cambios revisados en `develop`. Abre una rama `feature/` para cada historia o cambio relacionado y presenta el pull request hacia `develop`. Reserva `main` para una versión estable.
+- Para un cambio de comportamiento, añade una prueba que falle por la causa esperada y vuelve a ejecutar `npm test` después de implementar.
+
 ## Mientras trabajas
 
 - Relaciona los cambios con el hito, la historia de Jira o el criterio del caso que corresponda.

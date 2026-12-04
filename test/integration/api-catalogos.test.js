@@ -121,3 +121,38 @@ test('OpenAPI y Swagger publican un contrato coherente con un ejercicio HTTP de 
   assert.match(confirmacion.headers.get('content-type'), /text\/html/);
   assert.match(await confirmacion.text(), /Cita confirmada/);
 });
+
+test('HU-04 devuelve la ficha de un médico y sus franjas semanales', async (context) => {
+  const base = await iniciar(context);
+  const respuesta = await fetch(`${base}/medicos/1`);
+  assert.equal(respuesta.status, 200);
+  const ficha = await respuesta.json();
+  assert.equal(ficha.nombre, 'Dra. Demo Luna');
+  assert.equal(ficha.especialidad, 'Medicina general');
+  assert.equal(ficha.consultorio, 'A-01');
+  assert.deepEqual(ficha.horarios[0], { dia: 1, inicioMinuto: 540, finMinuto: 720 });
+  assert.equal((await fetch(`${base}/medicos/999`)).status, 404);
+  assert.equal((await fetch(`${base}/medicos/1.5`)).status, 400);
+});
+
+test('HU-05 consulta espacios futuros y deja de ofrecer el espacio una vez reservado', async (context) => {
+  const base = await iniciar(context);
+  const agenda = `${base}/medicos/1/espacios?fecha=2026-11-23`;
+  const respuesta = await fetch(agenda);
+  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  const espacios = await respuesta.json();
+  assert.equal(espacios.length, 5);
+  assert.equal(espacios[0].inicio, '2026-11-23T16:30:00.000Z');
+  assert.equal((await fetch(`${base}/medicos/1/espacios?fecha=2026-11-31`)).status, 400);
+  assert.equal((await fetch(`${base}/medicos/1/espacios`)).status, 400);
+  assert.deepEqual(await (await fetch(`${base}/medicos/1/espacios?fecha=2026-11-29`)).json(), []);
+  const guardada = await fetch(`${base}/citas`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pacienteId: 1, medicoId: 1, espacioId: espacios[0].id, claveOperacion: 'agenda-test' }),
+  });
+  assert.equal(guardada.status, 201);
+  const disponibles = await (await fetch(agenda)).json();
+  assert.deepEqual(disponibles, espacios.slice(1));
+});

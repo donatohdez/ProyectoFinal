@@ -1,0 +1,9 @@
+(node:46516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Arranque local y navegación mediante Chromium.
+NSS validado con teclado. Se conservan ceros iniciales. Ficha completa y horario futuro seleccionable.
+POST /citas → 201. La confirmación quedó en el panel derecho y se recuperó al recargar.
+Segunda pestaña → 409. La agenda se actualizó, se conservó el paciente y SQLite mantuvo una cita.
+Respuesta interrumpida tras guardar → reintento HTTP 200, sin duplicar el registro.
+Cambio de médico y fecha, búsqueda inexistente y respuesta tardía: la selección vigente se conserva correctamente.
+Vista de 390 px: panel debajo del formulario y sin desplazamiento horizontal. No hubo errores JavaScript.

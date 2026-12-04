@@ -180,21 +180,12 @@ h1 { margin: var(--espacio-1) 0 var(--espacio-2); font-size: var(--texto-h1); li
 
 /* Estado inicial del panel */
 .vacio__intro { margin: 0 0 var(--espacio-3); color: var(--color-texto-suave); }
-.vacio__lista { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--espacio-3); }
-.vacio__lista li {
-  padding: var(--espacio-3) var(--espacio-4);
-  background: var(--color-superficie);
-  border: var(--borde);
-  border-inline-start: 4px solid var(--color-acento);
-  border-radius: var(--radio-chico);
-}
-
 /* Formulario y campos */
 .formulario { display: grid; gap: var(--espacio-4); }
 .campo { display: grid; gap: var(--espacio-1); }
 .campo label { font-weight: 700; }
 .campo__ayuda { margin: 0; color: var(--color-texto-suave); font-size: var(--texto-chico); }
-.campo input {
+.campo :is(input, select) {
   inline-size: 100%;
   min-block-size: var(--alto-control);
   padding: var(--espacio-2) var(--espacio-4);
@@ -207,7 +198,7 @@ h1 { margin: var(--espacio-1) 0 var(--espacio-2); font-size: var(--texto-h1); li
   border: 2px solid var(--color-borde-campo);
   border-radius: var(--radio-chico);
 }
-.campo input:user-invalid { border-color: var(--color-error-texto); background: var(--color-error-fondo); }
+.campo input[aria-invalid="true"] { border-color: var(--color-error-texto); background: var(--color-error-fondo); }
 
 /* Botón */
 .boton {
@@ -224,7 +215,7 @@ h1 { margin: var(--espacio-1) 0 var(--espacio-2); font-size: var(--texto-h1); li
 }
 a.boton { display: inline-grid; place-items: center; text-decoration: none; }
 .boton:hover { background: var(--color-primario-oscuro); border-color: var(--color-primario-oscuro); }
-.boton[aria-disabled="true"] {
+.boton:disabled {
   color: var(--color-texto-suave);
   background: var(--color-superficie-suave);
   border-color: var(--color-borde-campo);
@@ -249,5 +240,15 @@ a.boton { display: inline-grid; place-items: center; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
-  .boton[aria-disabled="true"], .estado { border: 2px solid CanvasText; }
+  .boton:disabled, .estado { border: 2px solid CanvasText; }
 }
+
+[hidden], .estado:empty { display: none; }
+.paciente-encontrado {
+  margin-block: var(--espacio-4);
+  padding: var(--espacio-3);
+  background: var(--color-superficie-suave);
+  border-radius: var(--radio);
+}
+.paciente-encontrado :is(h3, p) { margin: 0; }
+.franjas { margin: 0; padding-inline-start: var(--espacio-4); }

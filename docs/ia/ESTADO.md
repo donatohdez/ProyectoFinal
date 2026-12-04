@@ -1,9 +1,9 @@
 # Estado de implementación
 
-- **Última actualización:** 02/12/2026, hora local de Hermosillo.
+- **Última actualización:** 04/12/2026, hora local de Hermosillo.
 - **Actualizó:** Codex.
-- **Hito actual:** Hito 0 completado. APIs y documentación de los hitos 1, 2 y 3 con avance parcial.
-- **Estado:** Las APIs de búsqueda por NSS, lista de médicos y reserva están verificadas. Falta conectar la búsqueda y completar la selección de médico y horario en recepción.
+- **Hito actual:** Flujo funcional de recepción verificado en Chrome con datos ficticios.
+- **Estado:** La interfaz busca por NSS, muestra la ficha médica, consulta horarios y presenta la confirmación persistida. Rama de trabajo `feature/recepcion-citas`, creada desde `develop`.
 
 ## Último avance verificado
 
@@ -27,24 +27,23 @@
 - Paleta azul petróleo (`--color-primario` #0b5c63) sobre fondo claro; foco azul de 3 px con `outline-offset`; controles de 3 rem (3.25 rem en puntero táctil).
 - Distribución: formulario a la izquierda y `#panel-derecho` (`<aside>`) a la derecha desde 56 rem; debajo del formulario en pantallas angostas. Médico, horario y confirmación se renderizan dentro de `#panel-derecho` con `.panel`/`.estado`.
 - Etiquetas visibles, ayuda enlazada con `aria-describedby`, mensajes en `role="status"`, indicador de pasos `<ol>` con `aria-current="step"`, enlace para saltar al NSS.
-- Búsqueda pendiente: el formulario tiene `data-busqueda="pendiente"` y el botón `aria-disabled="true"`. `recepcion.js` evita el envío y avisa en la región de estado. Para conectar el hito 1, quitar ese atributo y el `aria-disabled`, y sustituir el aviso por resultados.
+- La pantalla mantiene una región de estado para el NSS y mensajes para la reserva. La ficha médica y la confirmación comparten el panel derecho. Los números se muestran en horario de Hermosillo.
 
-**Comprobaciones:** `npm test` → 6 de 6 pasan. Capturas con Chrome headless a 1280 px (dos columnas) y 500 px (apilado, sin desbordamiento horizontal). Servidor responde 200 en `/`, CSS y JS. **No verificado:** navegación con teclado real y lector de pantalla (la extensión de Chrome no estaba conectada). El foco se implementó con `:focus-visible`; pendiente de revisión manual con Tab. Tampoco se probó a 390 px reales (el modo headless no baja de 500 px).
+**Comprobaciones:** 27 pruebas aprobadas. En Chrome se verificaron validación con teclado, foco en la confirmación y ancho de 390 px en emulación. Queda pendiente una comprobación con lector de pantalla y teclado de principio a fin.
 
 ## Implementación y pruebas
 
 | Área | Estado |
 |---|---|
-| Repositorio Git | Rama `main`, con `origin` configurado. Base en el commit `3f7c9dd`. Cambios 02b y 03 en el directorio local. |
-| Node, Express y EJS | Arranque y respuesta HTTP verificados. |
-| Migración SQLite y datos ficticios | Esquema y datos de demostración verificados. |
-| Hitos 1 y 2 | POST /pacientes/buscar y GET /medicos disponibles. Falta conectarlos a la pantalla y completar el detalle del médico y la agenda. |
-| Hito 3 | POST /citas y GET /citas/:id verificados. Falta conectar esas rutas a la selección de la interfaz. |
-| Verificación y demostración | El flujo completo se verificará cuando estén conectadas las historias. |
+| Repositorio Git | Cambios 02b y 03 guardados en `develop` (`72ba67b`). Flujo nuevo en `feature/recepcion-citas`, con destino `develop`. |
+| Node, Express, EJS y SQLite | Arranque, consulta y persistencia verificados con datos ficticios. |
+| Hitos 1 y 2 | Búsqueda, ficha médica y horarios disponibles conectados a recepción. |
+| Hito 3 | Reserva, recuperación mediante reintento, conflicto y panel de confirmación comprobados en Chrome. |
+| Evidencias | [Plan inicial](../evidencias/04-01-plan-recepcion.md), [pruebas en rojo](../evidencias/05-01-pruebas-rojo.txt), [regresión](../evidencias/05-02-pruebas-verde.txt) y [sesión de navegador](../evidencias/05-08-navegador.txt). |
 
 ## Siguiente paso
 
-**Hito 1 · Identificación del paciente (primera tarea técnica).** Revisar con Tab el foco de la pantalla. Después conectar el formulario de recepción con la ruta de búsqueda y el repositorio de pacientes. Validar el NSS de 11 dígitos y probar los resultados de búsqueda, los mensajes de error y la limpieza del paciente anterior. Guiarse por HU-01 a HU-03 y [PLAN.md](../../PLAN.md). Después, conectar el catálogo y agenda para que el formulario pueda invocar la reserva ya implementada.
+Usar las evidencias de los videos 04 y 05 para elaborar el informe técnico y preparar la demostración de un minuto. Mostrar el arranque con datos ficticios, el panel del médico y su sustitución por la confirmación.
 
 ## Cómo actualizar este registro
 
@@ -63,3 +62,5 @@ Cada entrada debe indicar **quién y cuándo**, **qué cambió**, **qué se veri
 - **25/11/2026 · Codex.** Implementó y refactorizó reserva por API y confirmación persistida con dos ciclos TDD. Registró las seis ejecuciones, una captura y el análisis de los once casos nuevos. Sigue conectar la búsqueda por NSS y luego la selección visual.
 
 - **02/12/2026 · Codex.** Replicó pruebas, cobertura y documentación del video 03. Registró las fases de catálogos, el informe de cobertura, OpenAPI con Swagger UI y JSDoc. Sigue conectar la búsqueda por NSS al formulario.
+
+- **04/12/2026 · Codex.** Preparó los roles de planificación e implementación y el procedimiento de comprobación de recepción. Conectó la pantalla a las APIs, añadió la ficha y la agenda por fecha y comprobó la reserva y el conflicto en dos pestañas.
