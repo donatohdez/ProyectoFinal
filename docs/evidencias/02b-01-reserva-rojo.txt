@@ -1,0 +1,220 @@
+v24.12.0
+
+> registro-citas-medicas@0.1.0 test
+> node --test
+
+✔ GET / presenta la pantalla de recepción y el panel derecho (21.598167ms)
+(node:89137) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (7.536375ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (1.762917ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (1.821375ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (1.489292ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (3.742166ms)
+(node:89138) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (22.672ms)
+✖ RCM-25 un médico puede reservar dos espacios consecutivos (7.034625ms)
+✖ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (5.534375ms)
+✖ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (3.453958ms)
+✖ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (3.449583ms)
+✖ T06 se rechaza un espacio de otro médico (2.611125ms)
+✖ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (3.480917ms)
+✖ POST /citas diferencia datos inválidos de un paciente inexistente (3.101291ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 6
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.383084
+
+✖ failing tests:
+
+test at test/integration/reservas.test.js:49:1
+✖ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (22.672ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   201,
+  -   409
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:56:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 201, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:62:1
+✖ RCM-25 un médico puede reservar dos espacios consecutivos (7.034625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   201,
+  -   201
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:66:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 201, 201 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:70:1
+✖ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (5.534375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   201,
+  -   201
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 201, 201 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:78:1
+✖ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (3.453958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   201,
+  -   200
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:85:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 201, 200 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:93:1
+✖ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (3.449583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   201,
+  -   409
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:98:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 201, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:104:1
+✖ T06 se rechaza un espacio de otro médico (2.611125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:107:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:112:1
+✖ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (3.480917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   404,
+  +   404
+  -   409,
+  -   409
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:117:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 409, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/reservas.test.js:123:1
+✖ POST /citas diferencia datos inválidos de un paciente inexistente (3.101291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   400,
+      404,
+  +   404
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/reservas.test.js:128:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 400, 404 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+Código de salida: 1

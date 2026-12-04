@@ -1,0 +1,38 @@
+v24.12.0
+
+> registro-citas-medicas@0.1.0 test
+> node --test
+
+(node:89416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (20.889625ms)
+(node:89417) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (3.073417ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (1.709ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (2.323ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (1.751417ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (3.703834ms)
+(node:89418) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (28.535209ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (6.787916ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (5.561458ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (3.592541ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (3.364542ms)
+✔ T06 se rechaza un espacio de otro médico (2.483417ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (2.493208ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (2.602875ms)
+✔ T10 la confirmación usa los datos guardados tras reabrir el archivo SQLite (7.627041ms)
+✔ T11 un fallo antes del commit revierte la cita; el reintento sí permite confirmarla (3.978083ms)
+✔ una URL de confirmación sin cita registrada muestra un 404 que permite volver a recepción (2.099584ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.205792
+
+Código de salida: 0

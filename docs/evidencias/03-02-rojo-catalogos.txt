@@ -1,0 +1,138 @@
+
+> registro-citas-medicas@0.1.0 test
+> node --test
+
+(node:29159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ T02 la API devuelve el paciente y conserva el NSS de 11 dígitos como texto (22.96975ms)
+✖ T02 un NSS vacío y un NSS inválido reciben errores distintos (6.335583ms)
+✖ T03 un NSS con formato válido sin coincidencia devuelve 404 (5.68925ms)
+✖ GET /medicos devuelve solamente el identificador y nombre para la selección (4.288042ms)
+✖ si SQLite falla, los catálogos devuelven 503 con mensajes de reintento (4.805959ms)
+✔ una falla al leer la confirmación devuelve HTML 503 sin anunciar éxito (7.040708ms)
+(node:29160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (22.68425ms)
+(node:29161) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (3.542417ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (2.136375ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (2.400042ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (1.984875ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (4.978875ms)
+(node:29162) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (30.152542ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (10.81575ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (5.091708ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (4.743167ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (4.670042ms)
+✔ T06 se rechaza un espacio de otro médico (2.50275ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (2.547667ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (3.048708ms)
+✔ T10 la confirmación usa los datos guardados tras reabrir el archivo SQLite (7.697416ms)
+✔ T11 un fallo antes del commit revierte la cita; el reintento sí permite confirmarla (4.172625ms)
+✔ una URL de confirmación sin cita registrada muestra un 404 que permite volver a recepción (2.1495ms)
+✔ el servicio informa el conflicto sin llamar al guardado (1.145542ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 19
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.726083
+
+✖ failing tests:
+
+test at test/integration/api-catalogos.test.js:30:1
+✖ T02 la API devuelve el paciente y conserva el NSS de 11 dígitos como texto (22.96975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:33:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/api-catalogos.test.js:38:1
+✖ T02 un NSS vacío y un NSS inválido reciben errores distintos (6.335583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:42:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/api-catalogos.test.js:47:1
+✖ T03 un NSS con formato válido sin coincidencia devuelve 404 (5.68925ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /application\/json/. Input:
+  
+  'text/html; charset=utf-8'
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'text/html; charset=utf-8',
+    expected: /application\/json/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/integration/api-catalogos.test.js:55:1
+✖ GET /medicos devuelve solamente el identificador y nombre para la selección (4.288042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:58:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/api-catalogos.test.js:65:1
+✖ si SQLite falla, los catálogos devuelven 503 con mensajes de reintento (4.805959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 503
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:68:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Código de salida: 1

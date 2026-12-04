@@ -1,0 +1,62 @@
+
+> registro-citas-medicas@0.1.0 test
+> node --test --experimental-test-coverage --test-coverage-include=src/**/*.js
+
+(node:29124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (35.766709ms)
+(node:29125) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (8.281959ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (1.913208ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (1.7695ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (1.438375ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (4.068583ms)
+(node:29126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (39.462875ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (10.441459ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (6.685333ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (4.083542ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (3.186542ms)
+✔ T06 se rechaza un espacio de otro médico (2.280667ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (2.771334ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (2.467833ms)
+✔ T10 la confirmación usa los datos guardados tras reabrir el archivo SQLite (9.18125ms)
+✔ T11 un fallo antes del commit revierte la cita; el reintento sí permite confirmarla (4.405875ms)
+✔ una URL de confirmación sin cita registrada muestra un 404 que permite volver a recepción (2.363292ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.451875
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------
+ℹ file                      | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------
+ℹ src                       |        |          |         | 
+ℹ  app.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ  db                       |        |          |         | 
+ℹ   connection.js           |  68.18 |    83.33 |   50.00 | 16-22
+ℹ   migrate.js              |  86.36 |    83.33 |  100.00 | 19-21
+ℹ   seed-demo.js            |  94.23 |    85.71 |  100.00 | 49-51
+ℹ  modules                  |        |          |         | 
+ℹ   agenda                  |        |          |         | 
+ℹ    horario.js             | 100.00 |   100.00 |  100.00 | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ   citas                   |        |          |         | 
+ℹ    repository-reservas.js | 100.00 |   100.00 |  100.00 | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    routes.js              |  93.55 |    90.91 |  100.00 | 41-44
+ℹ    service.js             | 100.00 |    96.55 |   85.71 | 
+ℹ   medicos                 |        |          |         | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ   pacientes               |        |          |         | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------------------
+ℹ all files                 |  95.16 |    94.79 |   95.12 | 
+ℹ --------------------------------------------------------------------------
+ℹ end of coverage report

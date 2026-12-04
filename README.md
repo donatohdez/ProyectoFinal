@@ -23,3 +23,11 @@ Los NSS ficticios incluidos son `00000000001` y `00000000002`. La carga genera h
 - [Plan del proyecto](PLAN.md)
 - [Estado compartido para Codex y Claude](docs/ia/ESTADO.md)
 - [Bitácora de implementación y evidencias](docs/bitacora-ia.md)
+
+## Pruebas y documentación del video 03
+
+- Ejecuta `npm run test:cobertura` para ver la suite y sus métricas de líneas, ramas y funciones.
+- Con `npm start`, abre [Swagger UI](http://127.0.0.1:3000/docs/api/) para consultar el contrato de las rutas implementadas.
+- Ejecuta `npm run docs:funciones` y abre `docs/generados/funciones/index.html` para consultar los comentarios JSDoc generados.
+
+El [registro del video 03](docs/pruebas-documentacion-03.md) incluye las ejecuciones y explica cómo interpretar la cobertura y verificar los ejemplos.

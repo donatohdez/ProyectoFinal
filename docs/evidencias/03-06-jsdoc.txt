@@ -1,0 +1,8 @@
+
+> registro-citas-medicas@0.1.0 docs:funciones
+> jsdoc -r src/modules -d docs/generados/funciones
+
+docs/generados/funciones/citas_service.js.html
+docs/generados/funciones/global.html
+docs/generados/funciones/citas_repository-reservas.js.html
+docs/generados/funciones/pacientes_service.js.html

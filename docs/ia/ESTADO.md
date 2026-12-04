@@ -1,9 +1,9 @@
 # Estado de implementación
 
-- **Última actualización:** 23/11/2026, hora local de Hermosillo.
-- **Actualizó:** Claude Code.
-- **Hito actual:** 0 completado con base visual de recepción. Hito 1 por iniciar.
-- **Estado:** Base de la aplicación, capa de datos y pantalla de recepción diseñada. La búsqueda por NSS sigue pendiente.
+- **Última actualización:** 02/12/2026, hora local de Hermosillo.
+- **Actualizó:** Codex.
+- **Hito actual:** Hito 0 completado. APIs y documentación de los hitos 1, 2 y 3 con avance parcial.
+- **Estado:** Las APIs de búsqueda por NSS, lista de médicos y reserva están verificadas. Falta conectar la búsqueda y completar la selección de médico y horario en recepción.
 
 ## Último avance verificado
 
@@ -11,6 +11,11 @@
 - SQLite aplica una migración versionada y carga los catálogos ficticios y los horarios de consulta. Se crearon repositorios para pacientes, médicos, agenda y citas.
 - Seis pruebas de integración verifican el arranque, las consultas, la agenda, la persistencia y las restricciones de unicidad.
 - La [bitácora](../bitacora-ia.md) documenta lo realizado para el video 02a y enlaza las salidas de verificación.
+
+- El ciclo 02b añadió once pruebas HTTP. La regresión completa pasó 17 de 17. Se contrastaron la exclusividad de agenda, reintentos, reversión por fallo y confirmación tras reabrir SQLite.
+- [Evidencia de rojo, verde y refactor](../tdd-02b.md) y [captura del panel confirmado](../evidencias/02b-07-confirmacion.png).
+
+- El video 03 añadió pruebas de servicio, de catálogos y del contrato OpenAPI. La suite final pasó 25 de 25. Se generó documentación interna con JSDoc. Consulta el [registro técnico](../pruebas-documentacion-03.md).
 
 ## Base visual de recepción (Claude Code)
 
@@ -30,15 +35,16 @@
 
 | Área | Estado |
 |---|---|
-| Repositorio Git | Rama `main`, con `origin` configurado. Cambios del hito 0 locales. |
+| Repositorio Git | Rama `main`, con `origin` configurado. Base en el commit `3f7c9dd`. Cambios 02b y 03 en el directorio local. |
 | Node, Express y EJS | Arranque y respuesta HTTP verificados. |
 | Migración SQLite y datos ficticios | Esquema y datos de demostración verificados. |
-| Hitos 1 a 3 | Pendientes. Comprenden paciente, médico y agenda, y reserva con confirmación. |
+| Hitos 1 y 2 | POST /pacientes/buscar y GET /medicos disponibles. Falta conectarlos a la pantalla y completar el detalle del médico y la agenda. |
+| Hito 3 | POST /citas y GET /citas/:id verificados. Falta conectar esas rutas a la selección de la interfaz. |
 | Verificación y demostración | El flujo completo se verificará cuando estén conectadas las historias. |
 
 ## Siguiente paso
 
-**Hito 1 · Identificación del paciente (primera tarea técnica).** Revisar con Tab el foco de la pantalla. Después conectar el formulario de recepción con la ruta de búsqueda y el repositorio de pacientes. Validar el NSS de 11 dígitos y probar los resultados de búsqueda, los mensajes de error y la limpieza del paciente anterior. Guiarse por HU-01 a HU-03 y [PLAN.md](../../PLAN.md).
+**Hito 1 · Identificación del paciente (primera tarea técnica).** Revisar con Tab el foco de la pantalla. Después conectar el formulario de recepción con la ruta de búsqueda y el repositorio de pacientes. Validar el NSS de 11 dígitos y probar los resultados de búsqueda, los mensajes de error y la limpieza del paciente anterior. Guiarse por HU-01 a HU-03 y [PLAN.md](../../PLAN.md). Después, conectar el catálogo y agenda para que el formulario pueda invocar la reserva ya implementada.
 
 ## Cómo actualizar este registro
 
@@ -53,3 +59,7 @@ Cada entrada debe indicar **quién y cuándo**, **qué cambió**, **qué se veri
 - **23/11/2026 · Codex.** Preparó y verificó el arranque de Express y EJS y los repositorios con SQLite. El siguiente paso es conectar la búsqueda de pacientes.
 - **23/11/2026 10:53 · Codex.** Configuró Modern Web Guidance como skill de proyecto para Codex y Claude Code. Verificó que ambos apuntan al mismo archivo y que el buscador devuelve la guía de validación de formularios. El siguiente paso sigue siendo conectar la búsqueda por NSS.
 - **23/11/2026 · Claude Code.** Diseñó la base visual de recepción (HTML/CSS/JS en `src/`), documentó decisiones visuales y verificó pruebas y capturas. Pendiente: revisión manual de teclado. Siguiente: conectar la búsqueda por NSS (hito 1).
+
+- **25/11/2026 · Codex.** Implementó y refactorizó reserva por API y confirmación persistida con dos ciclos TDD. Registró las seis ejecuciones, una captura y el análisis de los once casos nuevos. Sigue conectar la búsqueda por NSS y luego la selección visual.
+
+- **02/12/2026 · Codex.** Replicó pruebas, cobertura y documentación del video 03. Registró las fases de catálogos, el informe de cobertura, OpenAPI con Swagger UI y JSDoc. Sigue conectar la búsqueda por NSS al formulario.

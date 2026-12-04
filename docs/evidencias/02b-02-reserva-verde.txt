@@ -1,0 +1,35 @@
+v24.12.0
+
+> registro-citas-medicas@0.1.0 test
+> node --test
+
+(node:89215) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (19.584167ms)
+(node:89216) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (2.684583ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (1.607583ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (1.630667ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (1.993125ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (4.4585ms)
+(node:89217) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (27.334084ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (8.731708ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (3.814333ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (3.4625ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (3.632333ms)
+✔ T06 se rechaza un espacio de otro médico (2.250875ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (3.215833ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (2.485959ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.218333
+
+Código de salida: 0

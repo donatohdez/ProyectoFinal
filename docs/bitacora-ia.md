@@ -41,3 +41,19 @@ La instalación inicial con `npm install --offline` devolvió `ENOTCACHED`. La i
 | `accessibility` | `:focus-visible` con contorno de 3 px y `outline-offset`; botón con `aria-disabled` (sigue enfocable) en lugar de `disabled`; región `role="status"` para el estado de la búsqueda; enlace de salto, `lang="es"`, título único, `<ol>` con `aria-current="step"` y estados con texto además de color. |
 
 **Comprobaciones:** `npm test` 6/6; capturas headless a 1280 px y 500 px; HTTP 200 de vista, CSS y JS. Teclado y lector de pantalla quedan pendientes de revisión manual.
+
+## Encargo 4 · TDD documentado (video 02b)
+
+La solicitud del usuario fue «muy bien vamos con la implementacion de para esta asignación». Se tomaron como base los dos ejercicios acordados en el chat y el contrato HTTP del plan.
+
+- **Reserva.** Se escribieron las pruebas HTTP de exclusividad, espacios que sí se pueden reservar, reintentos y errores de entrada. El primer resultado fue 6 aprobadas y 8 fallidas. Se agregó el servicio con transacción SQLite, se separó el enrutador y se reutilizó la regla de franjas. Verde y refactor terminaron con 14 aprobadas.
+- **Confirmación.** Se añadieron pruebas de persistencia tras reabrir la base, un fallo provocado antes del commit y una cita inexistente. En rojo pasaron 14 y fallaron 3. Al implementar y extraer el detalle de recepción, verde y refactor terminaron con 17 aprobadas.
+- **Revisión.** Se comprobó la separación de rutas, servicio, persistencia y vista. La guía `accessibility` de Modern Web Guidance orientó el destino del enlace de salto y el encabezado semántico del panel. La captura de Chrome se generó con SQLite temporal y datos ficticios.
+
+El [registro técnico del 02b](tdd-02b.md) reúne los resultados y los límites de cada escenario para el informe.
+
+## Encargo 5 · Pruebas, cobertura y documentación (video 03)
+
+Se adaptaron las pruebas por capas de VetSync a Node.js y Express. Se midió la cobertura inicial y se protegieron el rechazo de un espacio ocupado en el servicio y el fallo de lectura de una cita en HTTP. Los catálogos de pacientes y médicos se incorporaron a partir de cinco pruebas en rojo.
+
+El agente preparó OpenAPI y comentarios JSDoc. Se corrigió el reloj de los datos de prueba tras detectar que un ejemplo devolvía 409 por vencimiento y se precisó la documentación del retorno de la función de reserva. La [evidencia del video 03](pruebas-documentacion-03.md) registra los resultados.

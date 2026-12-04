@@ -11,3 +11,12 @@ export function abrirBase(path = process.env.RCM_DB_PATH ?? defaultPath) {
   const db = new DatabaseSync(filename, { enableForeignKeyConstraints: true, timeout: 3000 });
   return db;
 }
+
+export function usarBaseLocal(operar) {
+  const db = abrirBase();
+  try {
+    return operar(db);
+  } finally {
+    db.close();
+  }
+}

@@ -1,13 +1,7 @@
+import { franjaAdmiteEspacio, horaLocal } from '../modules/agenda/horario.js';
+
 const mediaHora = 30 * 60;
 const diasDeAgenda = 14;
-const diasSemana = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const relojLocal = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Hermosillo',
-  weekday: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-});
 
 export function cargarDemo(db, ahora = Math.floor(Date.now() / 1000)) {
   db.exec('BEGIN IMMEDIATE');
@@ -43,15 +37,9 @@ export function cargarDemo(db, ahora = Math.floor(Date.now() / 1000)) {
     const primerInicio = (Math.floor(ahora / mediaHora) + 1) * mediaHora;
     const limite = ahora + diasDeAgenda * 24 * 60 * 60;
     for (let inicio = primerInicio; inicio + mediaHora <= limite; inicio += mediaHora) {
-      const partes = Object.fromEntries(
-        relojLocal.formatToParts(inicio * 1000).map(({ type, value }) => [type, value]),
-      );
-      const dia = diasSemana.indexOf(partes.weekday) + 1;
-      const minuto = +partes.hour * 60 + +partes.minute;
+      const inicioLocal = horaLocal(inicio);
       for (const franja of franjas) {
-        if (franja.dia_semana === dia && minuto >= franja.inicio_minuto &&
-            minuto + 30 <= franja.fin_minuto &&
-            (minuto - franja.inicio_minuto) % 30 === 0) {
+        if (franjaAdmiteEspacio(franja, inicioLocal, mediaHora / 60)) {
           espacio.run(franja.medico_id, inicio, inicio + mediaHora);
         }
       }

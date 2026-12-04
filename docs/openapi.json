@@ -1,0 +1,549 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Registro de Citas Médicas",
+    "version": "0.1.0",
+    "description": "API de demostración local. Usa datos ficticios. La confirmación de la cita se presenta como HTML."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/pacientes/buscar": {
+      "post": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Identifica un paciente ficticio por NSS",
+        "operationId": "buscarPaciente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusquedaPaciente"
+              },
+              "example": {
+                "nss": "00000000001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paciente encontrado. El NSS conserva los ceros iniciales.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Paciente"
+                },
+                "example": {
+                  "id": 1,
+                  "nombre": "Paciente de prueba Uno",
+                  "nss": "00000000001"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "NSS vacío, formato inválido o JSON mal formado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "NSS_REQUERIDO": {
+                    "value": {
+                      "codigo": "NSS_REQUERIDO",
+                      "mensaje": "Escribe el NSS del paciente."
+                    }
+                  },
+                  "NSS_INVALIDO": {
+                    "value": {
+                      "codigo": "NSS_INVALIDO",
+                      "mensaje": "El NSS debe tener 11 dígitos, sin espacios ni guiones."
+                    }
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "El NSS válido no corresponde a un paciente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "PACIENTE_INEXISTENTE",
+                  "mensaje": "No se encontró un paciente con ese NSS."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Falló la consulta al catálogo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "FALLO_DE_CONSULTA",
+                  "mensaje": "No se pudo buscar al paciente. Intenta de nuevo."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo demasiado grande.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Codificación de la petición no admitida.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/medicos": {
+      "get": {
+        "tags": [
+          "Médicos"
+        ],
+        "summary": "Lista los médicos disponibles para seleccionar",
+        "operationId": "listarMedicos",
+        "responses": {
+          "200": {
+            "description": "Lista ordenada por nombre. Puede estar vacía.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MedicoResumen"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 2,
+                    "nombre": "Dr. Demo Río"
+                  },
+                  {
+                    "id": 1,
+                    "nombre": "Dra. Demo Luna"
+                  }
+                ]
+              }
+            }
+          },
+          "503": {
+            "description": "Falló la consulta al catálogo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "FALLO_DE_CONSULTA",
+                  "mensaje": "No se pudo consultar el catálogo de médicos. Intenta de nuevo."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/citas": {
+      "post": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Registra una reserva o recupera un reintento",
+        "operationId": "reservarCita",
+        "description": "Los identificadores del ejemplo son ilustrativos. Usa un espacio futuro del médico correspondiente. Reintenta con la misma clave solo para la misma combinación de paciente, médico y espacio.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudReserva"
+              },
+              "example": {
+                "pacienteId": 1,
+                "medicoId": 1,
+                "espacioId": 1,
+                "claveOperacion": "demo-03-001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Se guardó una cita nueva.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservaGuardada"
+                },
+                "example": {
+                  "confirmacionUrl": "/citas/64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "La misma ruta que confirmacionUrl.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/citas/64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+              }
+            }
+          },
+          "200": {
+            "description": "Ya se había guardado la misma operación. Devuelve la misma URL incluso si el espacio ya empezó.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservaGuardada"
+                },
+                "example": {
+                  "confirmacionUrl": "/citas/64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "La misma ruta que confirmacionUrl.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/citas/64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de reserva inválidos o JSON mal formado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "DATOS_INVALIDOS",
+                  "mensaje": "Revisa los datos de la reserva."
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe uno de los registros referidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "RECURSO_INEXISTENTE",
+                  "mensaje": "No se encontró el paciente, el médico o el espacio."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "El mismo espacio ya está ocupado, ya no es válido para el médico o la clave corresponde a otros datos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "ESPACIO_OCUPADO": {
+                    "value": {
+                      "codigo": "ESPACIO_OCUPADO",
+                      "mensaje": "Ese espacio ya está ocupado. Elige otro horario."
+                    }
+                  },
+                  "ESPACIO_NO_DISPONIBLE": {
+                    "value": {
+                      "codigo": "ESPACIO_NO_DISPONIBLE",
+                      "mensaje": "Elige un espacio disponible de este médico."
+                    }
+                  },
+                  "CLAVE_REUTILIZADA": {
+                    "value": {
+                      "codigo": "CLAVE_REUTILIZADA",
+                      "mensaje": "La clave ya corresponde a otra reserva."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Falló la operación de guardado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "codigo": "FALLO_DE_GUARDADO",
+                  "mensaje": "No se pudo guardar la cita. Intenta de nuevo."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo demasiado grande.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Codificación de la petición no admitida.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/citas/{id}": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Presenta la confirmación de una cita guardada",
+        "operationId": "confirmarCita",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador público de la cita devuelto en confirmacionUrl.",
+            "schema": {
+              "type": "string",
+              "example": "64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Panel con los datos guardados de la cita y la hora local de Hermosillo.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Página de recepción con aviso de cita inexistente.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Página de recepción con mensaje para reintentar la consulta.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BusquedaPaciente": {
+        "type": "object",
+        "required": [
+          "nss"
+        ],
+        "properties": {
+          "nss": {
+            "type": "string",
+            "pattern": "^[0-9]{11}$",
+            "example": "00000000001"
+          }
+        }
+      },
+      "Paciente": {
+        "type": "object",
+        "required": [
+          "id",
+          "nombre",
+          "nss"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "nss": {
+            "type": "string",
+            "pattern": "^[0-9]{11}$",
+            "example": "00000000001"
+          }
+        }
+      },
+      "MedicoResumen": {
+        "type": "object",
+        "required": [
+          "id",
+          "nombre"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "SolicitudReserva": {
+        "type": "object",
+        "required": [
+          "pacienteId",
+          "medicoId",
+          "espacioId",
+          "claveOperacion"
+        ],
+        "properties": {
+          "pacienteId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "medicoId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "espacioId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "claveOperacion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "ReservaGuardada": {
+        "type": "object",
+        "required": [
+          "confirmacionUrl"
+        ],
+        "properties": {
+          "confirmacionUrl": {
+            "type": "string",
+            "example": "/citas/64ed3310-d1ae-4824-ad4f-54e93dc1e145"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "codigo",
+          "mensaje"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

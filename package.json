@@ -10,10 +10,16 @@
     "start": "node src/server.js",
     "test": "node --test",
     "db:migrate": "node scripts/migrate.js",
-    "db:seed": "node scripts/seed-demo.js"
+    "db:seed": "node scripts/seed-demo.js",
+    "test:cobertura": "node --test --experimental-test-coverage --test-coverage-include='src/**/*.js'",
+    "docs:funciones": "jsdoc -r src/modules -d docs/generados/funciones"
   },
   "dependencies": {
     "ejs": "3.1.10",
-    "express": "5.2.1"
+    "express": "5.2.1",
+    "swagger-ui-dist": "5.36.0"
+  },
+  "devDependencies": {
+    "jsdoc": "4.0.5"
   }
 }

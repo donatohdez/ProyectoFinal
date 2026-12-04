@@ -1,0 +1,104 @@
+
+> registro-citas-medicas@0.1.0 test:cobertura
+> node --test --experimental-test-coverage --test-coverage-include='src/**/*.js'
+
+(node:29330) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T02 la API devuelve el paciente y conserva el NSS de 11 dígitos como texto (32.599833ms)
+✔ T02 un NSS vacío y un NSS inválido reciben errores distintos (8.99275ms)
+✔ T03 un NSS con formato válido sin coincidencia devuelve 404 (3.591875ms)
+✔ GET /medicos devuelve solamente el identificador y nombre para la selección (3.548583ms)
+✔ si SQLite falla, los catálogos devuelven 503 con mensajes de reintento (3.863042ms)
+✔ una falla al leer la confirmación devuelve HTML 503 sin anunciar éxito (8.8855ms)
+✖ OpenAPI y Swagger publican un contrato coherente con un ejercicio HTTP de reserva (8.030125ms)
+(node:29331) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (25.956959ms)
+(node:29332) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (4.120875ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (2.494333ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (2.401709ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (2.844291ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (5.874833ms)
+(node:29333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (33.069208ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (9.013583ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (4.437167ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (4.517041ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (6.143458ms)
+✔ T06 se rechaza un espacio de otro médico (3.500292ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (3.274708ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (3.227375ms)
+✔ T10 la confirmación usa los datos guardados tras reabrir el archivo SQLite (8.937083ms)
+✔ T11 un fallo antes del commit revierte la cita; el reintento sí permite confirmarla (5.018292ms)
+✔ una URL de confirmación sin cita registrada muestra un 404 que permite volver a recepción (2.93575ms)
+✔ el servicio informa el conflicto sin llamar al guardado (1.437625ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.25275
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------
+ℹ file                      | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------
+ℹ src                       |        |          |         | 
+ℹ  app.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ  db                       |        |          |         | 
+ℹ   connection.js           |  68.18 |    83.33 |   50.00 | 16-22
+ℹ   migrate.js              |  86.36 |    83.33 |  100.00 | 19-21
+ℹ   seed-demo.js            |  94.23 |    85.71 |  100.00 | 49-51
+ℹ  docs                     |        |          |         | 
+ℹ   routes.js               | 100.00 |   100.00 |  100.00 | 
+ℹ  modules                  |        |          |         | 
+ℹ   agenda                  |        |          |         | 
+ℹ    horario.js             | 100.00 |   100.00 |  100.00 | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ   citas                   |        |          |         | 
+ℹ    repository-reservas.js | 100.00 |   100.00 |  100.00 | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    routes.js              | 100.00 |   100.00 |  100.00 | 
+ℹ    service.js             | 100.00 |    96.67 |  100.00 | 
+ℹ   medicos                 |        |          |         | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    routes.js              | 100.00 |   100.00 |  100.00 | 
+ℹ   pacientes               |        |          |         | 
+ℹ    repository.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    routes.js              | 100.00 |   100.00 |  100.00 | 
+ℹ    service.js             | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------------------
+ℹ all files                 |  97.18 |    96.80 |   98.15 | 
+ℹ --------------------------------------------------------------------------
+ℹ end of coverage report
+
+✖ failing tests:
+
+test at test/integration/api-catalogos.test.js:84:1
+✖ OpenAPI y Swagger publican un contrato coherente con un ejercicio HTTP de reserva (8.030125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   201,
+  -   200,
+      409,
+  +   409,
+  +   409
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:109:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 409, 409, 409 ],
+    expected: [ 201, 200, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

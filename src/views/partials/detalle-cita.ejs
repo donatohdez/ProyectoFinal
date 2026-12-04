@@ -1,0 +1,24 @@
+<aside id="panel-derecho" class="panel panel--detalle" aria-labelledby="detalle" tabindex="-1">
+  <% if (confirmacion) { %>
+    <h2 id="detalle" class="panel__titulo" tabindex="-1">Cita confirmada</h2>
+    <dl class="datos-cita">
+      <div><dt>Paciente</dt><dd><%= confirmacion.paciente %></dd></div>
+      <div><dt>NSS</dt><dd><%= confirmacion.nss %></dd></div>
+      <div><dt>Médico</dt><dd><%= confirmacion.medico %></dd></div>
+      <div><dt>Consultorio</dt><dd><%= confirmacion.consultorio %></dd></div>
+      <div><dt>Fecha</dt><dd><%= confirmacion.fecha %></dd></div>
+      <div><dt>Hora</dt><dd><%= confirmacion.hora %></dd></div>
+    </dl>
+  <% } else if (errorConfirmacion) { %>
+    <h2 id="detalle" class="panel__titulo" tabindex="-1">Consultar cita</h2>
+    <p class="estado estado--error"><%= errorConfirmacion %></p>
+  <% } else { %>
+    <h2 id="detalle" class="panel__titulo">Detalle de la cita</h2>
+    <p class="vacio__intro">Este panel se completa conforme avanza el registro:</p>
+    <ul class="vacio__lista">
+      <li><strong>Paciente identificado.</strong> Nombre y NSS al buscar.</li>
+      <li><strong>Ficha del médico.</strong> Especialidad y consultorio al seleccionarlo.</li>
+      <li><strong>Cita confirmada.</strong> Paciente, médico, consultorio, fecha y hora al guardar.</li>
+    </ul>
+  <% } %>
+</aside>
