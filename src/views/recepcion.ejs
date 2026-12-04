@@ -27,9 +27,9 @@
   <main class="recepcion">
     <div class="encabezado">
       <% if (confirmacion) { %>
-        <p class="sobretitulo">Paso 4 de 4 · Confirmación</p>
+        <p class="sobretitulo" id="paso-actual">Paso 4 de 4 · Confirmación</p>
       <% } else if (!consultaCita) { %>
-        <p class="sobretitulo">Paso 1 de 4 · Identificar al paciente</p>
+        <p class="sobretitulo" id="paso-actual">Paso 1 de 4 · Identificar al paciente</p>
       <% } %>
       <h1>Registrar cita médica</h1>
       <% if (!consultaCita) { %>
@@ -55,24 +55,44 @@
         <section class="panel panel--principal" aria-labelledby="paciente">
           <h2 id="paciente" class="panel__titulo">Identificar al paciente</h2>
 
+          <noscript><p>Activa JavaScript para registrar citas.</p></noscript>
           <search>
-            <form id="form-nss" class="formulario" action="/" method="get" novalidate data-busqueda="pendiente">
+            <form id="form-nss" class="formulario" action="/pacientes/buscar" method="post" novalidate>
               <div class="campo">
                 <label for="nss">Número de Seguridad Social (NSS)</label>
                 <p id="nss-ayuda" class="campo__ayuda">11 dígitos, sin espacios ni guiones.</p>
                 <input id="nss" name="nss" type="text" inputmode="numeric" autocomplete="off"
                        autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
-                       maxlength="11" required aria-describedby="nss-ayuda nss-estado">
+                       maxlength="11" pattern="[0-9]{11}" required aria-invalid="false" aria-describedby="nss-ayuda">
               </div>
-
-              <button class="boton" type="submit" aria-disabled="true" aria-describedby="nss-estado">Buscar paciente</button>
-
-              <p id="nss-estado" class="estado estado--pendiente" role="status">
-                <span class="estado__marca" aria-hidden="true">Pendiente</span>
-                La búsqueda se conectará en el siguiente hito. Por ahora no consulta pacientes.
-              </p>
+              <button id="buscar" class="boton" type="submit">Buscar paciente</button>
+              <p id="nss-estado" class="estado" role="status"></p>
             </form>
           </search>
+
+          <section id="paciente-encontrado" class="paciente-encontrado" aria-labelledby="nombre-paciente" hidden>
+            <h3 id="nombre-paciente"></h3>
+            <p id="paciente-nss"></p>
+          </section>
+
+          <form id="form-cita" class="formulario" hidden>
+            <div class="campo">
+              <label for="medico">Médico</label>
+              <select id="medico" required></select>
+            </div>
+            <div id="campo-fecha" class="campo" hidden>
+              <label for="fecha">Fecha de la cita</label>
+              <input id="fecha" type="date" required>
+            </div>
+            <div id="campo-horario" class="campo" hidden>
+              <label for="horario">Horario disponible</label>
+              <select id="horario" required></select>
+            </div>
+            <button id="apartar" class="boton" type="submit" disabled>Apartar cita</button>
+            <p id="cita-estado" class="estado" role="status"></p>
+            <p id="agenda-estado" class="estado" role="status"></p>
+            <button id="recargar-agenda" class="boton" type="button" hidden>Actualizar horarios</button>
+          </form>
         </section>
       <% } %>
 

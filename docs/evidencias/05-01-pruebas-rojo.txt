@@ -1,0 +1,57 @@
+(node:46423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T02 la API devuelve el paciente y conserva el NSS de 11 dígitos como texto (30.281208ms)
+✔ T02 un NSS vacío y un NSS inválido reciben errores distintos (8.285834ms)
+✔ T03 un NSS con formato válido sin coincidencia devuelve 404 (3.480917ms)
+✔ GET /medicos devuelve solamente el identificador y nombre para la selección (3.172666ms)
+✔ si SQLite falla, los catálogos devuelven 503 con mensajes de reintento (4.530333ms)
+✔ una falla al leer la confirmación devuelve HTML 503 sin anunciar éxito (5.088ms)
+✔ OpenAPI y Swagger publican un contrato coherente con un ejercicio HTTP de reserva (7.843083ms)
+✖ HU-04 devuelve la ficha de un médico y sus franjas semanales (2.504167ms)
+✖ HU-05 consulta espacios futuros y deja de ofrecer el espacio una vez reservado (2.199833ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.234625
+
+✖ failing tests:
+
+test at test/integration/api-catalogos.test.js:125:1
+✖ HU-04 devuelve la ficha de un médico y sus franjas semanales (2.504167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:128:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/integration/api-catalogos.test.js:138:1
+✖ HU-05 consulta espacios futuros y deja de ofrecer el espacio una vez reservado (2.199833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/donato/Ago-Dic%202026/Fun%20de%20IA/ProyectoFinal/test/integration/api-catalogos.test.js:142:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

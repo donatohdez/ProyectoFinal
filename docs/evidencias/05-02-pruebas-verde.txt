@@ -1,0 +1,47 @@
+
+> registro-citas-medicas@0.1.0 test
+> node --test
+
+(node:46492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T02 la API devuelve el paciente y conserva el NSS de 11 dígitos como texto (28.179417ms)
+✔ T02 un NSS vacío y un NSS inválido reciben errores distintos (9.47275ms)
+✔ T03 un NSS con formato válido sin coincidencia devuelve 404 (3.168916ms)
+✔ GET /medicos devuelve solamente el identificador y nombre para la selección (3.118375ms)
+✔ si SQLite falla, los catálogos devuelven 503 con mensajes de reintento (4.182333ms)
+✔ una falla al leer la confirmación devuelve HTML 503 sin anunciar éxito (7.057417ms)
+✔ OpenAPI y Swagger publican un contrato coherente con un ejercicio HTTP de reserva (8.292625ms)
+✔ HU-04 devuelve la ficha de un médico y sus franjas semanales (3.028917ms)
+✔ HU-05 consulta espacios futuros y deja de ofrecer el espacio una vez reservado (3.855584ms)
+(node:46493) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ GET / presenta la pantalla de recepción y el panel derecho (22.442083ms)
+(node:46494) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el catálogo conserva el NSS textual y expone ficha y horarios de cada médico (3.386209ms)
+✔ la agenda ficticia usa espacios futuros de 30 minutos dentro de consulta (2.333041ms)
+✔ SQLite rechaza un segundo registro del espacio y la agenda excluye los ocupados (3.933041ms)
+✔ la clave de operación es única y permite recuperar la cita guardada (3.29475ms)
+✔ la cita permanece al reabrir SQLite y repetir la preparación de datos ficticios (5.837333ms)
+(node:46495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T07 dos solicitudes para el mismo espacio devuelven 201 y 409 y guardan una cita (28.612625ms)
+✔ RCM-25 un médico puede reservar dos espacios consecutivos (7.718833ms)
+✔ T09 dos médicos pueden reservar espacios que comienzan a la misma hora (4.016084ms)
+✔ T08 un reintento idéntico recupera la URL original incluso después del inicio del espacio (3.763916ms)
+✔ T13 reutilizar la clave con otro espacio devuelve conflicto y conserva la primera cita (4.112209ms)
+✔ T06 se rechaza un espacio de otro médico (5.512333ms)
+✔ T06 se rechaza un espacio que ya empezó o cuya franja dejó de existir (3.510625ms)
+✔ POST /citas diferencia datos inválidos de un paciente inexistente (2.877875ms)
+✔ T10 la confirmación usa los datos guardados tras reabrir el archivo SQLite (8.852583ms)
+✔ T11 un fallo antes del commit revierte la cita; el reintento sí permite confirmarla (4.924584ms)
+✔ una URL de confirmación sin cita registrada muestra un 404 que permite volver a recepción (2.601625ms)
+✔ el servicio informa el conflicto sin llamar al guardado (1.200542ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.565959

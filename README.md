@@ -1,6 +1,6 @@
 # Registro de Citas Médicas
 
-Prototipo académico del caso de uso 5. La primera etapa incluye la pantalla inicial de recepción, el esquema de SQLite y los repositorios de pacientes, médicos, agenda y citas. El flujo de búsqueda y reserva desde la pantalla se construye en los siguientes hitos.
+Prototipo académico del caso de uso 5. Recepción identifica al paciente por NSS, muestra la ficha del médico y consulta sus horarios libres. Una vez guardada la cita, el panel derecho muestra la confirmación recuperada de SQLite.
 
 ## Arranque local
 
@@ -16,7 +16,7 @@ npm start
 
 La pantalla abre en [http://127.0.0.1:3000](http://127.0.0.1:3000). Puedes elegir otro puerto con `PORT`. La base de datos se guarda en `data/recepcion.sqlite`. Si necesitas otra ubicación, usa `RCM_DB_PATH` en los comandos de datos.
 
-Los NSS ficticios incluidos son `00000000001` y `00000000002`. La carga genera horarios futuros dentro de los próximos 14 días y se puede ejecutar de nuevo para preparar otra demostración.
+Los NSS ficticios incluidos son `00000000001` y `00000000002`. La carga genera horarios futuros dentro de los próximos 14 días y se puede ejecutar de nuevo para preparar otra demostración. Para la demostración, elige una fecha hábil futura si el día de inicio ya no tiene horarios. Si cambias la ubicación de la base, usa el mismo `RCM_DB_PATH` para migrar, cargar datos y arrancar.
 
 ## Plan y seguimiento
 
