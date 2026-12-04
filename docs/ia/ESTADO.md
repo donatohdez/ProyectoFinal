@@ -35,7 +35,7 @@
 
 | Área | Estado |
 |---|---|
-| Repositorio Git | Cambios 02b y 03 guardados en `develop` (`72ba67b`). Flujo nuevo en `feature/recepcion-citas`, con destino `develop`. |
+| Repositorio Git | Cambios 02b y 03 guardados en `develop` (`72ba67b`). Flujo nuevo en `feature/recepcion-citas`. [PR #1](https://github.com/donatohdez/ProyectoFinal/pull/1) abierto hacia `develop`. |
 | Node, Express, EJS y SQLite | Arranque, consulta y persistencia verificados con datos ficticios. |
 | Hitos 1 y 2 | Búsqueda, ficha médica y horarios disponibles conectados a recepción. |
 | Hito 3 | Reserva, recuperación mediante reintento, conflicto y panel de confirmación comprobados en Chrome. |
